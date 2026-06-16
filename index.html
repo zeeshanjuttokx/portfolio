@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Zeeshan | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+html,
+body{
+width:100%;
+height:100%;
+overflow:hidden;
+background:#000;
+color:#fff;
+scroll-behavior:smooth;
+}
+
+/* BACKGROUND VIDEO */
+
+.video-background{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:0;
+filter:brightness(.6);
+}
+
+/* DARK OVERLAY */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.45);
+z-index:1;
+pointer-events:none;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:85%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.12);
+border-radius:60px;
+z-index:10;
+box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+letter-spacing:2px;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:30px;
+}
+
+.nav-link{
+text-decoration:none;
+color:rgba(255,255,255,.7);
+font-size:16px;
+cursor:pointer;
+position:relative;
+padding-bottom:5px;
+transition:.3s;
+}
+
+.nav-link:hover,
+.nav-link.active{
+color:#ff3366;
+}
+
+.nav-link::after{
+content:"";
+position:absolute;
+bottom:0;
+left:0;
+width:0;
+height:2px;
+background:#ff3366;
+transition:.3s;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after{
+width:100%;
+}
+
+/* CONTENT */
+
+.content-container{
+position:relative;
+width:100%;
+height:100vh;
+z-index:2;
+overflow:hidden;
+}
+
+section{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:0 10%;
+text-align:center;
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+transform:translateY(80px);
+will-change:transform,opacity;
+}
+
+.active-page{
+opacity:1;
+visibility:visible;
+pointer-events:auto;
+transform:translateY(0);
+}
+
+h1{
+font-size:4.5rem;
+font-weight:700;
+letter-spacing:8px;
+line-height:1.1;
+margin-bottom:25px;
+text-shadow:0 15px 30px rgba(0,0,0,.4);
+}
+
+p{
+font-size:1.25rem;
+line-height:2;
+max-width:750px;
+color:rgba(255,255,255,.85);
+}
+
+.cta-btn{
+margin-top:35px;
+padding:15px 42px;
+border:none;
+border-radius:50px;
+background:#fff;
+color:#000;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:.35s;
+}
+
+.cta-btn:hover{
+transform:scale(1.08);
+background:#ff3366;
+color:#fff;
+}
+
+/* MODERN SPLIT ABOUT LAYOUT */
+
+.about-layout {
+display: flex;
+gap: 50px;
+max-width: 1100px;
+align-items: center;
+text-align: left;
+margin-top: 20px;
+width: 100%;
+}
+
+.about-text-side {
+flex: 1.2;
+}
+
+.about-text-side p {
+text-align: left;
+font-size: 1.15rem;
+line-height: 1.8;
+margin-bottom: 20px;
+}
+
+.about-text-side p span.highlight {
+color: #ff3366;
+font-weight: 700;
+}
+
+/* INTERACTIVE TECH PILLS */
+
+.tech-stack-container {
+margin-top: 25px;
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+}
+
+.tech-pill {
+padding: 8px 16px;
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(255, 255, 255, 0.08);
+border-radius: 20px;
+font-size: 0.85rem;
+font-weight: 700;
+letter-spacing: 0.5px;
+color: rgba(255, 255, 255, 0.8);
+transition: 0.3s ease;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.tech-pill i {
+color: #ff3366;
+font-size: 0.95rem;
+width: auto;
+text-align: left;
+}
+
+.tech-pill:hover {
+background: rgba(255, 51, 102, 0.1);
+border-color: #ff3366;
+color: #fff;
+transform: translateY(-2px);
+}
+
+.about-cards-side {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 20px;
+width: 100%;
+}
+
+.about-mini-card {
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+padding: 22px 25px;
+border-radius: 16px;
+display: flex;
+align-items: center;
+gap: 20px;
+transition: 0.4s ease;
+}
+
+.about-mini-card:hover {
+border-color: rgba(255, 51, 102, 0.4);
+background: rgba(255, 255, 255, 0.08);
+transform: translateX(5px);
+}
+
+.about-mini-card i {
+font-size: 2rem;
+color: #ff3366;
+width: 40px;
+text-align: center;
+}
+
+.about-mini-card h4 {
+font-size: 1.1rem;
+margin-bottom: 4px;
+font-weight: 700;
+letter-spacing: 0.5px;
+}
+
+.about-mini-card p {
+font-size: 0.9rem;
+color: rgba(255, 255, 255, 0.7);
+line-height: 1.4;
+}
+
+/* PROJECT CARDS */
+
+.project-grid{
+display:flex;
+gap:25px;
+margin-top:40px;
+flex-wrap:wrap;
+justify-content:center;
+transform:translateY(40px);
+width:100%;
+max-width:1200px;
+}
+
+.card{
+width:260px;
+padding:30px 20px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+border-radius:12px;
+transition:.4s;
+text-align:left;
+}
+
+.card:hover{
+transform:translateY(-15px) scale(1.04);
+box-shadow:0 15px 30px rgba(255,51,102,.3);
+border:1px solid #ff3366;
+}
+
+.card h3{
+margin-bottom:10px;
+font-size:1.3rem;
+color:#fff;
+}
+
+.card p{
+font-size:0.95rem;
+line-height:1.5;
+color:rgba(255,255,255,0.7);
+}
+
+.card .tech-tag{
+display:inline-block;
+margin-top:15px;
+font-size:0.75rem;
+font-weight:700;
+text-transform:uppercase;
+color:#ff3366;
+letter-spacing:1px;
+}
+
+/* CONTACT LINKS GRID */
+
+.contact-info {
+margin-top: 30px;
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 20px;
+max-width: 850px;
+width: 100%;
+}
+
+.contact-link {
+font-size: 18px;
+font-weight: bold;
+color: #fff;
+text-decoration: none;
+transition: 0.3s;
+display: flex;
+align-items: center;
+gap: 15px;
+background: rgba(255, 255, 255, 0.04);
+padding: 16px 25px;
+border-radius: 14px;
+border: 1px solid rgba(255, 255, 255, 0.06);
+text-align: left;
+}
+
+.contact-link i {
+color: #ff3366;
+font-size: 1.5rem;
+width: 30px;
+text-align: center;
+}
+
+.contact-link:hover {
+color: #ff3366;
+transform: scale(1.03);
+background: rgba(255, 255, 255, 0.08);
+border-color: #ff3366;
+box-shadow: 0 10px 25px rgba(255, 51, 102, 0.15);
+}
+
+/* SCROLL INDICATOR */
+
+.scroll-indicator {
+position: absolute;
+bottom: 30px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+color: rgba(255, 255, 255, 0.4);
+font-size: 0.75rem;
+letter-spacing: 2px;
+text-transform: uppercase;
+pointer-events: none;
+}
+
+.scroll-indicator i {
+font-size: 1.2rem;
+animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+40% { transform: translateY(-6px); }
+60% { transform: translateY(-3px); }
+}
+
+/* ANIMATION PLACEHOLDERS */
+
+.anim-title, .anim-text {
+opacity:0;
+transform:translateY(60px);
+}
+
+/* Responsive fixes */
+@media (max-width: 900px) {
+.about-layout {
+flex-direction: column;
+text-align: center;
+gap: 30px;
+}
+.about-text-side p {
+text-align: center;
+}
+.tech-stack-container {
+justify-content: center;
+}
+.contact-info {
+grid-template-columns: 1fr;
+gap: 12px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<video
+id="bgVideo"
+class="video-background"
+autoplay
+muted
+loop
+playsinline
+preload="auto">
+
+<source src="THEGAMER.mp4" type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<nav>
+
+<div class="logo">
+
+ZEESHAN.
+
+</div>
+
+<ul>
+
+<li>
+
+<a
+class="nav-link active"
+id="link-home"
+onclick="navigateTo('#home')">
+
+Home
+
+</a>
+
+</li>
+
+<li>
+
+<a
+class="nav-link"
+id="link-about"
+onclick="navigateTo('#about')">
+
+About
+
+</a>
+
+</li>
+
+<li>
+
+<a
+class="nav-link"
+id="link-projects"
+onclick="navigateTo('#projects')">
+
+Projects
+
+</a>
+
+</li>
+
+<li>
+
+<a
+class="nav-link"
+id="link-contact"
+onclick="navigateTo('#contact')">
+
+Contact
+
+</a>
+
+</li>
+
+</ul>
+
+</nav>
+
+<div class="content-container">
+
+<section id="home" class="active-page">
+
+<h1 class="anim-title">
+
+HI, I'M ZEESHAN
+
+</h1>
+
+<p class="anim-text">
+
+I am a creative developer, strategist, and problem solver building future-ready intelligent experiences.
+
+</p>
+
+<button
+class="cta-btn"
+onclick="navigateTo('#projects')">
+
+View My Work
+
+</button>
+
+<div class="scroll-indicator">
+    <span>Scroll Down</span>
+    <i class="fa-solid fa-chevron-down"></i>
+</div>
+
+</section>
+
+<section id="about">
+
+<h1 class="anim-title">ABOUT ME</h1>
+
+<div class="about-layout anim-text">
+    
+    <div class="about-text-side">
+        <p>
+            I am an ambitious developer currently pursuing my studies at <span class="highlight">The University of Lahore</span>. I specialize in engineering modern Web and Mobile Applications seamlessly driven by Artificial Intelligence.
+        </p>
+        <p>
+            Bridging the gap between clean, robust software engineering and smart machine learning architectures, I focus on transforming complex workflows into fast, optimized, and incredibly intuitive digital realities.
+        </p>
+
+        <div class="tech-stack-container">
+            <div class="tech-pill"><i class="fa-brands fa-js"></i> JavaScript</div>
+            <div class="tech-pill"><i class="fa-brands fa-react"></i> React / Next.js</div>
+            <div class="tech-pill"><i class="fa-brands fa-python"></i> Python</div>
+            <div class="tech-pill"><i class="fa-solid fa-brain"></i> Machine Learning</div>
+            <div class="tech-pill"><i class="fa-solid fa-database"></i> SQL / NoSQL</div>
+            <div class="tech-pill"><i class="fa-brands fa-git-alt"></i> Git</div>
+        </div>
+
+        <a href="#" target="_blank" class="cta-btn" style="display: inline-block; text-decoration: none; margin-top: 30px; padding: 12px 35px; font-size: 14px;">
+            <i class="fa-solid fa-file-pdf" style="margin-right: 8px;"></i> Download CV
+        </a>
+    </div>
+
+    <div class="about-cards-side">
+        
+        <div class="about-mini-card">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div>
+                <h4>Education</h4>
+                <p>Student at The University of Lahore</p>
+            </div>
+        </div>
+
+        <div class="about-mini-card">
+            <i class="fa-solid fa-code"></i>
+            <div>
+                <h4>Core Tech</h4>
+                <p>Full-Stack Web, Mobile Apps & AI Integration</p>
+            </div>
+        </div>
+
+        <div class="about-mini-card">
+            <i class="fa-solid fa-bolt"></i>
+            <div>
+                <h4>Philosophy</h4>
+                <p>Building intuitive, fast, and optimized smart ecosystems</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h1 class="anim-title">
+
+MY WORK
+
+</h1>
+
+<div class="project-grid">
+
+<div class="card">
+
+<h3>AI SaaS Platform</h3>
+
+<p>
+
+An intelligent web application that aggregates data models and offers predictive layout options for businesses.
+
+</p>
+
+<span class="tech-tag">Web &bull; AI Integration</span>
+
+</div>
+
+<div class="card">
+
+<h3>Smart Assistant</h3>
+
+<p>
+
+A cross-platform mobile application utilizing natural language processing for real-time task automation.
+
+</p>
+
+<span class="tech-tag">App &bull; OpenAI API</span>
+
+</div>
+
+<div class="card">
+
+<h3>Vision Analytics</h3>
+
+<p>
+
+An interactive dashboard displaying live camera feed metrics using edge computer vision algorithms.
+
+</p>
+
+<span class="tech-tag">Web &bull; Computer Vision</span>
+
+</div>
+
+<div class="card">
+
+<h3>Neural Hub</h3>
+
+<p>
+
+A scalable mobile application designed to manage personalized AI model workflows directly from user devices.
+
+</p>
+
+<span class="tech-tag">App &bull; TensorFlow</span>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h1 class="anim-title">
+
+GET IN TOUCH
+
+</h1>
+
+<p class="anim-text">
+
+Have an exciting project, concept, or idea in mind? Let's connect.
+
+</p>
+
+<div class="contact-info anim-text">
+
+<a href="mailto:zeeshanjuttokx@gmail.com" class="contact-link">
+    <i class="fa-solid fa-envelope"></i> zeeshanjuttokx@gmail.com
+</a>
+
+<a href="https://instagram.com/zeeshanjutt2005" target="_blank" class="contact-link">
+    <i class="fa-brands fa-instagram"></i> zeeshanjutt2005
+</a>
+
+<a href="https://linkedin.com/in/muhammad-zeeshan-uol" target="_blank" class="contact-link">
+    <i class="fa-brands fa-linkedin-in"></i> LinkedIn Profile
+</a>
+
+<a href="https://github.com/zeeshanjuttokx" target="_blank" class="contact-link">
+    <i class="fa-brands fa-github"></i> GitHub Repositories
+</a>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+const pages=[
+
+"#home",
+
+"#about",
+
+"#projects",
+
+"#contact"
+
+];
+
+let currentIndex=0;
+
+let currentSection=document.querySelector("#home");
+
+let isAnimating=false;
+
+
+/* VIDEO */
+
+window.addEventListener("load",()=>{
+
+const video=document.getElementById("bgVideo");
+
+video.play().catch(()=>{});
+
+});
+
+
+/* INITIAL PAGE SETUP */
+
+gsap.set(
+
+"section",
+
+{
+
+opacity:0,
+
+visibility:"hidden",
+
+y:100
+
+}
+
+);
+
+gsap.set(
+
+"#home",
+
+{
+
+opacity:1,
+
+visibility:"visible",
+
+y:0
+
+}
+
+);
+
+gsap.set(
+
+"#home .anim-title",
+
+{
+
+opacity:1,
+
+y:0
+
+}
+
+);
+
+gsap.set(
+
+"#home .anim-text",
+
+{
+
+opacity:1,
+
+y:0
+
+}
+
+);
+
+
+/* MAIN NAVIGATION ENGINE */
+
+function navigateTo(targetId){
+
+if(isAnimating){
+
+return;
+
+}
+
+const nextSection=document.querySelector(targetId);
+
+if(nextSection===currentSection){
+
+return;
+
+}
+
+isAnimating=true;
+
+
+/* NAV LINK ACTIVE STATE update */
+
+document
+
+.querySelectorAll(".nav-link")
+
+.forEach(
+
+link=>link.classList.remove("active")
+
+);
+
+document
+
+.getElementById(
+
+`link-${targetId.replace("#","")}`
+
+)
+
+.classList.add("active");
+
+
+const tl=gsap.timeline({
+
+onComplete:()=>{
+
+currentSection.classList.remove("active-page");
+
+nextSection.classList.add("active-page");
+
+currentSection=nextSection;
+
+currentIndex=pages.indexOf(targetId);
+
+isAnimating=false;
+
+}
+
+});
+
+
+/* CURRENT PAGE TRANSITION OUT */
+
+tl.to(
+
+currentSection,
+
+{
+
+opacity:0,
+
+y:-120,
+
+duration:1.2,
+
+ease:"power4.inOut"
+
+}
+
+);
+
+
+/* HIDE INACTIVE SECTION */
+
+tl.set(
+
+currentSection,
+
+{
+
+visibility:"hidden"
+
+}
+
+);
+
+
+/* POSITION NEXT SECTION BEFORE ENTRANCE */
+
+tl.set(
+
+nextSection,
+
+{
+
+visibility:"visible",
+
+opacity:0,
+
+y:120
+
+}
+
+);
+
+
+/* NEXT SECTION TRANSITION IN */
+
+tl.to(
+
+nextSection,
+
+{
+
+opacity:1,
+
+y:0,
+
+duration:1.3,
+
+ease:"power4.out"
+
+},
+
+"-=0.4"
+
+);
+
+
+/* STAGGERED CINEMATIC TEXT ANIMATIONS */
+
+tl.fromTo(
+
+nextSection.querySelectorAll(
+
+".anim-title"
+
+),
+
+{
+
+opacity:0,
+
+y:80
+
+},
+
+{
+
+opacity:1,
+
+y:0,
+
+duration:1,
+
+ease:"power4.out"
+
+},
+
+"-=0.9"
+
+);
+
+
+tl.fromTo(
+
+nextSection.querySelectorAll(
+
+".anim-text, .project-grid, .cta-btn, .contact-info, .about-layout"
+
+),
+
+{
+
+opacity:0,
+
+y:60
+
+},
+
+{
+
+opacity:1,
+
+y:0,
+
+duration:1,
+
+stagger:0.15,
+
+ease:"power4.out"
+
+},
+
+"-=0.8"
+
+);
+
+}
+
+
+/* GLOBAL SCROLL EVENTS */
+
+window.addEventListener(
+
+"wheel",
+
+e=>{
+
+if(isAnimating){
+
+return;
+
+}
+
+if(e.deltaY>0){
+
+if(currentIndex<pages.length-1){
+
+navigateTo(
+
+pages[currentIndex+1]
+
+);
+
+}
+
+}
+
+else{
+
+if(currentIndex>0){
+
+navigateTo(
+
+pages[currentIndex-1]
+
+);
+
+}
+
+}
+
+},
+
+{passive:true}
+
+);
+
+
+/* GLOBAL KEYBOARD SCROLL EVENTS */
+
+window.addEventListener(
+
+"keydown",
+
+e=>{
+
+if(isAnimating){
+
+return;
+
+}
+
+if(
+
+e.key==="ArrowDown"
+
+){
+
+if(
+
+currentIndex<pages.length-1
+
+){
+
+navigateTo(
+
+pages[currentIndex+1]
+
+);
+
+}
+
+}
+
+if(
+
+e.key==="ArrowUp"
+
+){
+
+if(
+
+currentIndex>0
+
+){
+
+navigateTo(
+
+pages[currentIndex-1]
+
+);
+
+}
+
+}
+
+}
+
+);
+
+</script>
+
+</body>
+
+</html>
